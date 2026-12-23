@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#494b32"><title>Invitación de boda</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="ambient" aria-hidden="true"></div><main>
+<header class="hero">
+<img class="sprig hero-sprig" data-asset="rama-vertical.webp" alt="">
+<div class="kicker">LA BODA DE</div><h1><span id="first"></span><i>y</i><span id="second"></span></h1><p class="hero-date" id="heroDate"></p>
+<div class="envelope" id="envelope"><img class="back" data-asset="sobre.webp" alt=""><div class="window"><img id="scene" alt="Paisaje de celebración"></div><img class="front" data-asset="sobre.webp" alt=""></div>
+<a class="down" href="#musica">Desliza para descubrir <span>↓</span></a>
+</header>
+<section id="musica" class="paper music"><div class="kicker">NUESTRA MELODÍA</div><h2 id="song"></h2>
+<input id="seek" type="range" min="0" max="100" value="0" aria-label="Posición de la música"><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+<button id="play" class="round" aria-label="Reproducir música">▶</button><audio id="audio" preload="metadata" loop></audio></section>
+<section class="dedication"><img class="sprig side" data-asset="rama.webp" alt=""><p id="quote"></p></section>
+<section class="paper calendar"><div class="kicker">RESERVA LA FECHA</div><h2 id="month"></h2><div id="calendar"></div><a id="saveDate" class="text-link" download="boda.ics">Agregar al calendario ↗</a><div id="count"></div><img class="sprig seal-leaf" data-asset="rama.webp" alt=""></section>
+<section class="paper places"><div class="kicker">CEREMONIA Y BANQUETE</div><div id="places"></div></section>
+<section class="paper program"><div class="kicker">PROGRAMA DEL DÍA</div><h2>Itinerario</h2><div id="schedule"></div></section>
+<section class="olive dress"><div class="kicker">CÓDIGO DE VESTIMENTA</div><h2 id="dress"></h2><div id="swatches"></div><p>Nos encantará compartir contigo esta celebración.</p><img class="sprig dress-leaf" data-asset="rama.webp" alt=""></section>
+<section class="details"><div class="kicker">DETALLES</div><div class="detail-grid" id="details"></div><div id="detailText" role="status" hidden></div></section>
+<section class="gallery"><div class="kicker">NUESTROS RECUERDOS</div><h2>Galería</h2><div class="gallery-frame"><img id="galleryImage" alt="Recuerdo de la celebración"></div><div class="gallery-controls"><button id="prev" aria-label="Foto anterior">←</button><span id="index"></span><button id="next" aria-label="Foto siguiente">→</button></div></section>
+<section class="olive rsvp"><div class="kicker">CONFIRMACIÓN DE ASISTENCIA</div><h2>¿Nos acompañas?</h2><p id="passes"></p><button class="pill" id="showForm">Confirmar asistencia →</button></section>
+<footer><div id="signature"></div><p>Gracias por acompañarnos</p></footer>
+</main>
+<dialog id="modal"><form id="response"><h2>Tu confirmación</h2><label>Nombre<input name="name" required autocomplete="name"></label><label>Asistencia<select name="attendance"><option>Sí asistiré</option><option>No podré asistir</option></select></label><label>Pases<select id="passSelect" name="passes"></select></label><label>Mensaje<textarea name="message" rows="3"></textarea></label><div class="form-actions"><button type="button" id="close">Cerrar</button><button class="pill" type="submit" id="send">Preparar respuesta</button></div><p id="status" role="status"></p></form></dialog>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/SplitText.min.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
